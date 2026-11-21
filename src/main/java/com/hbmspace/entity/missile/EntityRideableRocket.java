@@ -143,6 +143,9 @@ public class EntityRideableRocket extends EntityMissileBaseNT implements IEntity
         satFreq = ISatChip.getFreqS(stack);
         satOrbit = stack.get(ModDataComponentsSpace.SATELLITE_ORBIT.get());
         setRocket(ItemCustomRocket.get(stack));
+        // backport-fix: BF-148 a fresh rocket is docked by whoever spawned it; re-docking itself on the
+        // first tick made the station despawn it (1.7.10: setSize in this constructor sets sizeSet)
+        checkedDock = true;
     }
 
     public EntityRideableRocket withProgram(ItemStack drive) {
@@ -684,6 +687,24 @@ public class EntityRideableRocket extends EntityMissileBaseNT implements IEntity
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
+        // backport-fix: BF-148 the capsule covers almost all of the station pad, so Shift + empty hand
+        // on the docked capsule itself takes it back, as Shift on the pad does
+        if (!level().isClientSide()
+                && InteractionHand.MAIN_HAND == hand
+                && player.isShiftKeyDown()
+                && player.getMainHandItem().isEmpty()) {
+            BlockPos core =
+                    MultiblockSurface.coreOfAny(
+                            level(), BlockPos.containing(getX(), getY() + getBbHeight() - 1.0, getZ()));
+            if (core != null
+                    && level().getBlockEntity(core) instanceof BlockEntityOrbitalStation station
+                    && station.getDocked() == this
+                    && !station.hasRider) {
+                station.despawnRocket();
+                station.giveStoredItems(player);
+                return InteractionResult.SUCCESS;
+            }
+        }
         if (!canRide() || level().isClientSide()) return InteractionResult.PASS;
 
         Entity rider = getFirstPassenger();
