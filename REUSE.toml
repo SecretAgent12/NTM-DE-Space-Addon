@@ -6425,6 +6425,8 @@ path = [
     "src/main/java/com/hbmspace/client/sky/SpaceDimensionEffects.java",
     "src/main/java/com/hbmspace/client/sky/SpaceShaders.java",
     "src/main/java/com/hbmspace/client/sky/VanillaSky.java",
+    "src/main/java/com/hbmspace/compat/aeronautics/HotAirBurnerAtmosphere.java",
+    "src/main/java/com/hbmspace/compat/aeronautics/HotAirBurnerClient.java",
     "src/main/java/com/hbmspace/mixin/AccessorLivingEntity.java",
     "src/main/java/com/hbmspace/mixin/MixinEvaporationBucket.java",
     "src/main/java/com/hbmspace/mixin/MixinEvaporationFluidType.java",
@@ -6434,6 +6436,7 @@ path = [
     "src/main/java/com/hbmspace/mixin/client/MixinClientLevelSky.java",
     "src/main/java/com/hbmspace/mixin/client/MixinFogRendererSpace.java",
     "src/main/java/com/hbmspace/mixin/client/MixinLightTexture.java",
+    "src/main/java/com/hbmspace/mixin/compat/aeronautics/MixinHotAirBurnerBlockEntity.java",
     "src/main/java/com/hbmspace/neoforge/client/CelestialFogEvents.java",
 ]
 precedence = "closest"

@@ -82,6 +82,7 @@
     "MixinEntityBalefire",
     "MixinExplosionNukeCustom",
     "MixinArmorSuitEffects",
+    "compat.aeronautics.MixinHotAirBurnerBlockEntity",
     "AccessorLivingEntity"
   ],
   "client": [
