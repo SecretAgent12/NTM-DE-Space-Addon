@@ -12,6 +12,7 @@ import com.hbm.blocks.multiblock.BlockMultiblockCell;
 import com.hbm.blocks.multiblock.BlockMultiblockCore;
 import com.hbm.blocks.multiblock.BlockMultiblockGeometryCell;
 import com.hbm.blocks.multiblock.MultiblockSurface;
+import com.hbmspace.compat.sable.ShipCabins;
 import com.hbmspace.dim.trait.CBT_Atmosphere;
 import com.hbmspace.entity.effect.EntityDepress;
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
@@ -35,6 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public class AtmosphereBlob {
@@ -304,8 +306,17 @@ public class AtmosphereBlob {
 
     public void decompress(BlockPos pos, Direction dir) {
         ServerLevel level = level();
-        double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
-        EntityDepress depress = new EntityDepress(level, dir.getOpposite(), 20);
+        Vec3 at = Vec3.atCenterOf(pos);
+        Vec3 flow = Vec3.atLowerCornerOf(dir.getOpposite().getNormal());
+        // Sable compat (not in 1.7.10 or 26.2): a room on a physics build lives in a far-away plot;
+        // the blast goes where the build is drawn, along its wall as the build is turned
+        Vec3[] onBuild = ShipCabins.toWorld(level, at, flow);
+        if (onBuild != null) {
+            at = onBuild[0];
+            flow = onBuild[1];
+        }
+        double x = at.x, y = at.y, z = at.z;
+        EntityDepress depress = new EntityDepress(level, flow, 20);
         depress.setPos(x, y, z);
         level.addFreshEntity(depress);
 

@@ -25,8 +25,14 @@ import com.hbm.backport.compat.EntityCompat;
 
 public class EntityDepress extends EntityCompat {
 
-    private static final EntityDataAccessor<Byte> DIR =
-            SynchedEntityData.defineId(EntityDepress.class, EntityDataSerializers.BYTE);
+    // Sable compat (not in 1.7.10 or 26.2): the flow is a vector, not a Direction, so a blast from a
+    // turned physics build goes along its wall (0, -1, 0 = DOWN, the old default)
+    private static final EntityDataAccessor<Float> FLOW_X =
+            SynchedEntityData.defineId(EntityDepress.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> FLOW_Y =
+            SynchedEntityData.defineId(EntityDepress.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> FLOW_Z =
+            SynchedEntityData.defineId(EntityDepress.class, EntityDataSerializers.FLOAT);
 
     public static final double RANGE = 8;
 
@@ -39,38 +45,47 @@ public class EntityDepress extends EntityCompat {
     }
 
     public EntityDepress(Level level, Direction dir, int timeToLive) {
+        this(level, Vec3.atLowerCornerOf(dir.getNormal()), timeToLive);
+    }
+
+    public EntityDepress(Level level, Vec3 flow, int timeToLive) {
         this(AtmosphereEntitiesSpace.DEPRESS.get(), level);
         this.timeToLive = timeToLive;
-        setDir(dir);
+        setFlow(flow);
     }
 
-    protected void setDir(Direction dir) {
-        this.entityData.set(DIR, (byte) dir.get3DDataValue());
+    protected void setFlow(Vec3 flow) {
+        this.entityData.set(FLOW_X, (float) flow.x);
+        this.entityData.set(FLOW_Y, (float) flow.y);
+        this.entityData.set(FLOW_Z, (float) flow.z);
     }
 
-    protected Direction getDir() {
-        return Direction.from3DDataValue(this.entityData.get(DIR));
+    protected Vec3 getFlow() {
+        return new Vec3(
+                this.entityData.get(FLOW_X), this.entityData.get(FLOW_Y), this.entityData.get(FLOW_Z));
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DIR, (byte) 0);
+        builder.define(FLOW_X, 0F);
+        builder.define(FLOW_Y, -1F);
+        builder.define(FLOW_Z, 0F);
     }
 
     @Override
     public void tick() {
         super.tick();
 
-        Direction dir = getDir();
+        Vec3 flow = getFlow();
 
         if (level().isClientSide()) {
             RandomSource rand = level().getRandom();
             double x = getX() + rand.nextGaussian() * 0.25;
             double y = getY() + rand.nextGaussian() * 0.25;
             double z = getZ() + rand.nextGaussian() * 0.25;
-            double moX = dir.getStepX() * 0.5 + rand.nextGaussian() * 0.25;
-            double moY = dir.getStepY() * 0.5 + rand.nextGaussian() * 0.25;
-            double moZ = dir.getStepZ() * 0.5 + rand.nextGaussian() * 0.25;
+            double moX = flow.x * 0.5 + rand.nextGaussian() * 0.25;
+            double moY = flow.y * 0.5 + rand.nextGaussian() * 0.25;
+            double moZ = flow.z * 0.5 + rand.nextGaussian() * 0.25;
             ClientEffects.spawnRocketFlame(
                     level(), x, y, z, 0.5F, moX, moY, moZ, 100 + rand.nextInt(20), 1F, 1F, 1F);
         }
@@ -95,15 +110,9 @@ public class EntityDepress extends EntityCompat {
 
             if (dist > RANGE) continue;
 
-            boolean succ =
-                    switch (dir) {
-                        case UP -> entity.getY() < getY();
-                        case DOWN -> entity.getY() > getY();
-                        case EAST -> entity.getX() < getX();
-                        case WEST -> entity.getX() > getX();
-                        case SOUTH -> entity.getZ() < getZ();
-                        case NORTH -> entity.getZ() > getZ();
-                    };
+            // behind the hole (on the room's side) it pulls in, past it pushes on; for a world
+            // Direction this is the old per-axis switch
+            boolean succ = 0.0D > flow.dot(entity.position().subtract(position()));
 
             vec = vec.normalize();
 
