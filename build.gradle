@@ -111,6 +111,7 @@ dependencies {
     implementation "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
     runtimeOnly "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+    compileOnly "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:1.6.0"
     runtimeOnly "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:1.6.0"
     compileOnly "org.jspecify:jspecify:1.0.0"
     // CC: Tweaked for 1.21.1 NeoForge: the addon's peripherals (com.hbmspace.compat.computercraft), as in the core

@@ -9,6 +9,7 @@ import com.hbm.config.RadiationConfig;
 import com.hbm.inventory.fluid.NTMFluids;
 import com.hbm.inventory.fluid.trait.FT_Corrosive;
 import com.hbm.platform.NeoForgePlatform;
+import com.hbmspace.compat.sable.ShipCabins;
 import com.hbmspace.dim.CelestialBody;
 import com.hbmspace.dim.trait.CBT_Atmosphere;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
@@ -72,10 +73,18 @@ public class ChunkAtmosphereHandler {
     }
 
     public @Nullable CBT_Atmosphere getAtmosphere(Entity entity) {
-        return getAtmosphere(
-                (ServerLevel) entity.level(),
-                BlockPos.containing(entity.getX(), entity.getEyeY(), entity.getZ()),
-                null);
+        ServerLevel level = (ServerLevel) entity.level();
+        double x = entity.getX(), eyeY = entity.getEyeY(), z = entity.getZ();
+        CBT_Atmosphere atmosphere = getCelestialAtmosphere(level);
+        addBlobs(level, BlockPos.containing(x, eyeY, z), null, atmosphere);
+        // Sable compat (not in 1.7.10 or 26.2): the sealed cabin of a physics build, whose blocks
+        // and air live in a far-away plot while the entity stands where the build is drawn
+        for (BlockPos plot : ShipCabins.plotsAt(level, x, eyeY, z))
+            addBlobs(level, plot, null, atmosphere);
+
+        if (atmosphere.fluids.isEmpty()) return null;
+
+        return atmosphere;
     }
 
     public @Nullable CBT_Atmosphere getAtmosphere(ServerLevel level, BlockPos pos) {
@@ -85,7 +94,19 @@ public class ChunkAtmosphereHandler {
     public @Nullable CBT_Atmosphere getAtmosphere(
             ServerLevel level, BlockPos pos, @Nullable AtmosphereBlob excludeBlob) {
         CBT_Atmosphere atmosphere = getCelestialAtmosphere(level);
+        addBlobs(level, pos, excludeBlob, atmosphere);
 
+        if (atmosphere.fluids.isEmpty()) return null;
+
+        return atmosphere;
+    }
+
+    /** Adds the air of every sealed room holding {@code pos} to {@code atmosphere}. */
+    private void addBlobs(
+            ServerLevel level,
+            BlockPos pos,
+            @Nullable AtmosphereBlob excludeBlob,
+            CBT_Atmosphere atmosphere) {
         LevelAtmosphere state = levels.get(level);
         if (state != null) {
             for (AtmosphereBlob blob : state.blobs.values()) {
@@ -101,10 +122,6 @@ public class ChunkAtmosphereHandler {
                 }
             }
         }
-
-        if (atmosphere.fluids.isEmpty()) return null;
-
-        return atmosphere;
     }
 
     private static CBT_Atmosphere getCelestialAtmosphere(ServerLevel level) {
