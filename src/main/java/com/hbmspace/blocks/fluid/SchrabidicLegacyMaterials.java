@@ -3,14 +3,20 @@
 
 package com.hbmspace.blocks.fluid;
 
+import com.mojang.logging.LogUtils;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import org.slf4j.Logger;
 
 final class SchrabidicLegacyMaterials {
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     private static final Set<Block> IRON =
             blocks(
@@ -151,35 +157,35 @@ final class SchrabidicLegacyMaterials {
             hbmspace:machine_stardar hbmspace:machine_vacuum_circuit hbmspace:machine_xenon_thruster hbmspace:nuke_antimatter hbmspace:oil_barrel
             hbmspace:orbital_station hbmspace:orbital_station_computer hbmspace:orbital_station_launcher hbmspace:orbital_station_port hbmspace:orrery
             hbmspace:propulsion_creative hbmspace:transporter_rocket hbmspace:troll_disturber hbmspace:war_controller minecraft:brewing_stand
-            minecraft:cauldron minecraft:chain_command_block minecraft:chiseled_copper minecraft:command_block minecraft:copper_bars
-            minecraft:copper_block minecraft:copper_bulb minecraft:copper_chain minecraft:copper_chest minecraft:copper_door
-            minecraft:copper_golem_statue minecraft:copper_grate minecraft:copper_lantern minecraft:copper_trapdoor minecraft:cut_copper
+            minecraft:cauldron minecraft:chain_command_block minecraft:chiseled_copper minecraft:command_block
+            minecraft:copper_block minecraft:copper_bulb minecraft:copper_door
+            minecraft:copper_grate minecraft:copper_trapdoor minecraft:cut_copper
             minecraft:cut_copper_slab minecraft:cut_copper_stairs minecraft:diamond_block minecraft:emerald_block minecraft:exposed_chiseled_copper
-            minecraft:exposed_copper minecraft:exposed_copper_bars minecraft:exposed_copper_bulb minecraft:exposed_copper_chain minecraft:exposed_copper_chest
-            minecraft:exposed_copper_door minecraft:exposed_copper_golem_statue minecraft:exposed_copper_grate minecraft:exposed_copper_lantern minecraft:exposed_copper_trapdoor
-            minecraft:exposed_cut_copper minecraft:exposed_cut_copper_slab minecraft:exposed_cut_copper_stairs minecraft:exposed_lightning_rod minecraft:gold_block
-            minecraft:heavy_weighted_pressure_plate minecraft:hopper minecraft:iron_bars minecraft:iron_block minecraft:iron_chain
+            minecraft:exposed_copper minecraft:exposed_copper_bulb
+            minecraft:exposed_copper_door minecraft:exposed_copper_grate minecraft:exposed_copper_trapdoor
+            minecraft:exposed_cut_copper minecraft:exposed_cut_copper_slab minecraft:exposed_cut_copper_stairs minecraft:gold_block
+            minecraft:heavy_weighted_pressure_plate minecraft:hopper minecraft:iron_bars minecraft:iron_block minecraft:chain
             minecraft:iron_door minecraft:iron_trapdoor minecraft:lantern minecraft:lapis_block minecraft:lava_cauldron
-            minecraft:light_weighted_pressure_plate minecraft:lightning_rod minecraft:oxidized_chiseled_copper minecraft:oxidized_copper minecraft:oxidized_copper_bars
-            minecraft:oxidized_copper_bulb minecraft:oxidized_copper_chain minecraft:oxidized_copper_chest minecraft:oxidized_copper_door minecraft:oxidized_copper_golem_statue
-            minecraft:oxidized_copper_grate minecraft:oxidized_copper_lantern minecraft:oxidized_copper_trapdoor minecraft:oxidized_cut_copper minecraft:oxidized_cut_copper_slab
-            minecraft:oxidized_cut_copper_stairs minecraft:oxidized_lightning_rod minecraft:powder_snow_cauldron minecraft:raw_copper_block minecraft:raw_gold_block
+            minecraft:light_weighted_pressure_plate minecraft:lightning_rod minecraft:oxidized_chiseled_copper minecraft:oxidized_copper
+            minecraft:oxidized_copper_bulb minecraft:oxidized_copper_door
+            minecraft:oxidized_copper_grate minecraft:oxidized_copper_trapdoor minecraft:oxidized_cut_copper minecraft:oxidized_cut_copper_slab
+            minecraft:oxidized_cut_copper_stairs minecraft:powder_snow_cauldron minecraft:raw_copper_block minecraft:raw_gold_block
             minecraft:raw_iron_block minecraft:redstone_block minecraft:repeating_command_block minecraft:soul_lantern minecraft:water_cauldron
-            minecraft:waxed_chiseled_copper minecraft:waxed_copper_bars minecraft:waxed_copper_block minecraft:waxed_copper_bulb minecraft:waxed_copper_chain
-            minecraft:waxed_copper_chest minecraft:waxed_copper_door minecraft:waxed_copper_golem_statue minecraft:waxed_copper_grate minecraft:waxed_copper_lantern
+            minecraft:waxed_chiseled_copper minecraft:waxed_copper_block minecraft:waxed_copper_bulb
+            minecraft:waxed_copper_door minecraft:waxed_copper_grate
             minecraft:waxed_copper_trapdoor minecraft:waxed_cut_copper minecraft:waxed_cut_copper_slab minecraft:waxed_cut_copper_stairs minecraft:waxed_exposed_chiseled_copper
-            minecraft:waxed_exposed_copper minecraft:waxed_exposed_copper_bars minecraft:waxed_exposed_copper_bulb minecraft:waxed_exposed_copper_chain minecraft:waxed_exposed_copper_chest
-            minecraft:waxed_exposed_copper_door minecraft:waxed_exposed_copper_golem_statue minecraft:waxed_exposed_copper_grate minecraft:waxed_exposed_copper_lantern minecraft:waxed_exposed_copper_trapdoor
-            minecraft:waxed_exposed_cut_copper minecraft:waxed_exposed_cut_copper_slab minecraft:waxed_exposed_cut_copper_stairs minecraft:waxed_exposed_lightning_rod minecraft:waxed_lightning_rod
-            minecraft:waxed_oxidized_chiseled_copper minecraft:waxed_oxidized_copper minecraft:waxed_oxidized_copper_bars minecraft:waxed_oxidized_copper_bulb minecraft:waxed_oxidized_copper_chain
-            minecraft:waxed_oxidized_copper_chest minecraft:waxed_oxidized_copper_door minecraft:waxed_oxidized_copper_golem_statue minecraft:waxed_oxidized_copper_grate minecraft:waxed_oxidized_copper_lantern
-            minecraft:waxed_oxidized_copper_trapdoor minecraft:waxed_oxidized_cut_copper minecraft:waxed_oxidized_cut_copper_slab minecraft:waxed_oxidized_cut_copper_stairs minecraft:waxed_oxidized_lightning_rod
-            minecraft:waxed_weathered_chiseled_copper minecraft:waxed_weathered_copper minecraft:waxed_weathered_copper_bars minecraft:waxed_weathered_copper_bulb minecraft:waxed_weathered_copper_chain
-            minecraft:waxed_weathered_copper_chest minecraft:waxed_weathered_copper_door minecraft:waxed_weathered_copper_golem_statue minecraft:waxed_weathered_copper_grate minecraft:waxed_weathered_copper_lantern
-            minecraft:waxed_weathered_copper_trapdoor minecraft:waxed_weathered_cut_copper minecraft:waxed_weathered_cut_copper_slab minecraft:waxed_weathered_cut_copper_stairs minecraft:waxed_weathered_lightning_rod
-            minecraft:weathered_chiseled_copper minecraft:weathered_copper minecraft:weathered_copper_bars minecraft:weathered_copper_bulb minecraft:weathered_copper_chain
-            minecraft:weathered_copper_chest minecraft:weathered_copper_door minecraft:weathered_copper_golem_statue minecraft:weathered_copper_grate minecraft:weathered_copper_lantern
-            minecraft:weathered_copper_trapdoor minecraft:weathered_cut_copper minecraft:weathered_cut_copper_slab minecraft:weathered_cut_copper_stairs minecraft:weathered_lightning_rod
+            minecraft:waxed_exposed_copper minecraft:waxed_exposed_copper_bulb
+            minecraft:waxed_exposed_copper_door minecraft:waxed_exposed_copper_grate minecraft:waxed_exposed_copper_trapdoor
+            minecraft:waxed_exposed_cut_copper minecraft:waxed_exposed_cut_copper_slab minecraft:waxed_exposed_cut_copper_stairs
+            minecraft:waxed_oxidized_chiseled_copper minecraft:waxed_oxidized_copper minecraft:waxed_oxidized_copper_bulb
+            minecraft:waxed_oxidized_copper_door minecraft:waxed_oxidized_copper_grate
+            minecraft:waxed_oxidized_copper_trapdoor minecraft:waxed_oxidized_cut_copper minecraft:waxed_oxidized_cut_copper_slab minecraft:waxed_oxidized_cut_copper_stairs
+            minecraft:waxed_weathered_chiseled_copper minecraft:waxed_weathered_copper minecraft:waxed_weathered_copper_bulb
+            minecraft:waxed_weathered_copper_door minecraft:waxed_weathered_copper_grate
+            minecraft:waxed_weathered_copper_trapdoor minecraft:waxed_weathered_cut_copper minecraft:waxed_weathered_cut_copper_slab minecraft:waxed_weathered_cut_copper_stairs
+            minecraft:weathered_chiseled_copper minecraft:weathered_copper minecraft:weathered_copper_bulb
+            minecraft:weathered_copper_door minecraft:weathered_copper_grate
+            minecraft:weathered_copper_trapdoor minecraft:weathered_cut_copper minecraft:weathered_cut_copper_slab minecraft:weathered_cut_copper_stairs
             """);
     private static final Set<Block> GLASS =
             blocks(
@@ -217,13 +223,19 @@ final class SchrabidicLegacyMaterials {
         return WATER.contains(block);
     }
 
+    // backport-fix: BF-164 the lists came from NEXT (26.x): copper chests, golems, bars, chains, lanterns and lightning
+    // rod variants are not in 1.21.1 and orElseThrow failed class init on the first schrabidic reaction.
+    // 26.x names removed (iron_chain is chain here); an id the registry still lacks is skipped with one warning.
     private static Set<Block> blocks(String ids) {
         Set<Block> blocks = Collections.newSetFromMap(new IdentityHashMap<>());
+        List<String> unknown = new ArrayList<>(0x0);
         for (String id : ids.split("\\s+")) {
             if (id.isEmpty()) continue;
-            Block block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElseThrow();
-            blocks.add(block);
+            Block block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElse(null);
+            if (null == block) unknown.add(id);
+            else blocks.add(block);
         }
+        if (!unknown.isEmpty()) LOGGER.warn("Schrabidic materials: skipped unknown blocks {}", unknown);
         return blocks;
     }
 }
